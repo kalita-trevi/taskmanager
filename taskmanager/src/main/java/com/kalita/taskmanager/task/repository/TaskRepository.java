@@ -3,5 +3,8 @@ package com.kalita.taskmanager.task.repository;
 import com.kalita.taskmanager.task.model.Task;
 import org.springframework.data.jpa.repository.JpaRepository;
 
-public interface  TaskRepository extends JpaRepository<Task, Long> {
+import java.util.List;
+
+public interface TaskRepository extends JpaRepository<Task, Long> {
+    List<Task> findByUsuarioId(Long usuarioId);
 }
