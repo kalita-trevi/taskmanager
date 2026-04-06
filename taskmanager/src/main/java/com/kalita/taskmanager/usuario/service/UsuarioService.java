@@ -22,8 +22,8 @@ public class UsuarioService {
         usuario.setEmail(requestDto.getEmail());
         usuario.setSenha(requestDto.getSenha());
 
-        Usuario salvo = usuarioRepository.save(usuario);
-        return new ResponseDto(salvo);
+        usuarioRepository.save(usuario);
+        return new ResponseDto(usuario);
     }
 
     @Transactional
@@ -35,20 +35,31 @@ public class UsuarioService {
         usuario.setEmail(requestDto.getEmail());
         usuario.setSenha(requestDto.getSenha());
 
-        Usuario atualizado = usuarioRepository.save(usuario);
-        return new ResponseDto(atualizado);
+         usuarioRepository.save(usuario);
+        return new ResponseDto(usuario);
     }
 
     @Transactional
     public void excluirUsuario(Long id) {
-        if (!usuarioRepository.existsById(id)) {
-            throw new RuntimeException("Usuário não encontrado");
-        }
-        usuarioRepository.deleteById(id);
+        usuarioRepository.findById(id).
+               orElseThrow(() -> new RuntimeException("Usuário não encontrado"));
+            usuarioRepository.deleteById(id);
     }
 
-    public List<Usuario> listarUsuarios() {
-        return usuarioRepository.findAll();
+
+
+    public List<ResponseDto> listarUsuarios() {
+        return usuarioRepository.findAll().stream()
+                .map(ResponseDto::new)
+                .toList();
+    }
+
+    public ResponseDto buscarPorId(Long id) {
+        Usuario usuario = usuarioRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Usuário não encontrado"));
+
+
+        return new ResponseDto(usuario);
     }
 }
 
